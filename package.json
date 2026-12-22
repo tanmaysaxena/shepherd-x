@@ -1,0 +1,49 @@
+{
+  "name": "shepherd-x",
+  "version": "1.0.0",
+  "description": "Zero-dependency guided tours that stay usable on every screen.",
+  "license": "MIT",
+  "author": "Tanmay Saxena",
+  "type": "module",
+  "keywords": [
+    "tour",
+    "guided-tour",
+    "onboarding",
+    "walkthrough",
+    "tooltip"
+  ],
+  "main": "./dist/shepherd-x.js",
+  "types": "./dist/shepherd-x.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/shepherd-x.d.ts",
+      "default": "./dist/shepherd-x.js"
+    },
+    "./css": "./dist/shepherd-x.css",
+    "./shepherd-x.css": "./dist/shepherd-x.css",
+    "./iife": "./dist/shepherd-x.iife.js",
+    "./source": "./src/index.ts",
+    "./source.css": "./src/shepherd-x.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "PARITY.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "node test/browser/run.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

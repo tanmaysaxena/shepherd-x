@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>shepherd-x examples</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="../dist/shepherd-x.css" />
+    <style>
+      body { margin: 0; padding: 24px 16px 60vh; font: 16px/1.5 system-ui, sans-serif; color: #1e293b; background: #f8fafc; }
+      main { max-width: 720px; margin: 0 auto; }
+      h1 { margin: 0 0 4px; }
+      nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 48px; }
+      button.demo { min-height: 44px; padding: 8px 16px; font: inherit; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; cursor: pointer; }
+      #box { display: flex; align-items: center; justify-content: center; width: 130px; height: 80px; margin: 30vh auto; border: 2px dashed #4f46e5; border-radius: 10px; background: #eef2ff; font-weight: 600; }
+      canvas { display: block; width: 100%; height: auto; border-radius: 10px; background: #0f172a; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>shepherd-x</h1>
+      <p>Rotate or resize the window at any point: the bubble stays on screen. Arrow keys move, Escape leaves.</p>
+      <nav>
+        <button class="demo" id="all">All placements</button>
+        <button class="demo" id="kinds">Centred, long, canvas spot</button>
+        <button class="demo" id="action">Advance on click</button>
+      </nav>
+      <div id="box">Target</div>
+      <canvas id="map" width="720" height="360" aria-label="A map with one marker"></canvas>
+    </main>
+
+    <script src="../dist/shepherd-x.iife.js"></script>
+    <script>
+      const make = (modal = true) =>
+        new ShepherdX.Tour({
+          useModalOverlay: modal,
+          progress: true,
+          defaultStepOptions: {
+            cancelIcon: { enabled: true },
+            scrollTo: true,
+            buttons: [
+              { text: 'Back', action: 'back', secondary: true },
+              { text: 'Next', action: 'next' },
+            ],
+          },
+        });
+
+      const canvas = document.getElementById('map');
+      const marker = { x: 500, y: 140 };
+      const pen = canvas.getContext('2d');
+      pen.fillStyle = '#fbbf24';
+      pen.arc(marker.x, marker.y, 10, 0, Math.PI * 2);
+      pen.fill();
+      // A virtual target: any object with getBoundingClientRect().
+      const spot = {
+        getBoundingClientRect() {
+          const box = canvas.getBoundingClientRect();
+          const scale = box.width / canvas.width;
+          return { x: box.x + (marker.x - 14) * scale, y: box.y + (marker.y - 14) * scale, width: 28 * scale, height: 28 * scale };
+        },
+      };
+
+      const sides = ['top', 'bottom', 'left', 'right'];
+      const placements = sides.flatMap((s) => [s, `${s}-start`, `${s}-end`]).concat('auto');
+
+      document.getElementById('all').onclick = () => {
+        const tour = make();
+        for (const on of placements) {
+          tour.addStep({ title: on, text: 'Where there is no room for this side, the bubble flips, shifts or docks.', attachTo: { element: '#box', on } });
+        }
+        tour.start();
+      };
+
+      document.getElementById('kinds').onclick = () => {
+        const tour = make();
+        tour.addSteps([
+          { title: 'Centred', text: 'A step without <code>attachTo</code> sits in the middle.' },
+          { title: 'Long text', text: '<p>This bubble scrolls inside when the screen is short.</p>'.repeat(12), attachTo: { element: '#box', on: 'right' } },
+          { title: 'A spot on a canvas', text: 'Virtual rectangles work like elements.', attachTo: { element: spot, on: 'left' } },
+        ]);
+        tour.start();
+      };
+
+      document.getElementById('action').onclick = () => {
+        const tour = make();
+        tour.addSteps([
+          { title: 'Your turn', text: 'Click the target to continue.', attachTo: { element: '#box', on: 'bottom' }, advanceOn: { selector: '#box', event: 'click' }, buttons: [] },
+          { title: 'Done', text: 'That click moved the tour on.', buttons: [{ text: 'Finish', action: 'complete' }] },
+        ]);
+        tour.start();
+      };
+    </script>
+  </body>
+</html>

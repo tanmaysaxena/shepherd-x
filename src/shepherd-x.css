@@ -1,0 +1,338 @@
+/* shepherd-x. Theme with the custom properties (set them on :root, or on a class
+   passed as `classes`):
+   --sx-bg --sx-fg --sx-muted --sx-border --sx-accent --sx-accent-fg
+   --sx-secondary-bg --sx-secondary-fg --sx-header-bg --sx-radius --sx-button-radius
+   --sx-shadow --sx-font --sx-font-size --sx-title-size --sx-width --sx-z
+   --sx-overlay-color --sx-overlay-opacity --sx-min-text --sx-min-tap
+   --sx-safe-top --sx-safe-right --sx-safe-bottom --sx-safe-left */
+
+.sx-element {
+  --sx-css: 1;
+  --sx-line: var(--sx-border, rgb(15 23 42 / 0.1));
+  position: fixed;
+  z-index: calc(var(--sx-z, 9000) + 1);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: var(--sx-width, 360px);
+  margin: 0;
+  outline: none;
+  color: var(--sx-fg, #1e293b);
+  font-family: var(--sx-font, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif);
+  font-size: max(var(--sx-min-text, 12px), var(--sx-font-size, 15px));
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.sx-element[hidden],
+.sx-arrow[hidden],
+.sx-modal-overlay-container[hidden] {
+  display: none;
+}
+.sx-element *,
+.sx-element *::before,
+.sx-element *::after {
+  box-sizing: border-box;
+}
+.sx-element:focus-visible .sx-content {
+  outline: 2px solid var(--sx-accent, #4f46e5);
+  outline-offset: 2px;
+}
+
+.sx-content {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: var(--sx-bg, #fff);
+  border: 1px solid var(--sx-line);
+  border-radius: var(--sx-radius, 12px);
+  box-shadow: var(--sx-shadow, 0 18px 45px -12px rgb(15 23 42 / 0.35), 0 4px 12px -4px rgb(15 23 42 / 0.2));
+  animation: sx-in 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.sx-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 10px 0 18px;
+  background: var(--sx-header-bg, transparent);
+}
+.sx-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 0;
+  color: inherit;
+  font: inherit;
+  font-size: max(var(--sx-min-text, 12px), var(--sx-title-size, 1.13em));
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.sx-cancel-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--sx-min-tap, 32px);
+  height: var(--sx-min-tap, 32px);
+  margin: 0;
+  padding: 0;
+  color: var(--sx-muted, #64748b);
+  font-family: inherit;
+  font-size: 24px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  border-radius: var(--sx-button-radius, 8px);
+  cursor: pointer;
+}
+.sx-cancel-icon:hover {
+  color: var(--sx-fg, #1e293b);
+  background: var(--sx-secondary-bg, #eef2f7);
+}
+
+.sx-text {
+  flex: 1 1 auto;
+  min-height: 2.6em;
+  padding: 10px 18px 14px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.sx-header + .sx-text {
+  padding-top: 4px;
+}
+.sx-text p {
+  margin: 0 0 0.7em;
+}
+.sx-text > :first-child {
+  margin-top: 0;
+}
+.sx-text > :last-child {
+  margin-bottom: 0;
+}
+.sx-text img,
+.sx-text video {
+  max-width: 100%;
+  height: auto;
+}
+
+.sx-progress {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 18px 12px;
+}
+.sx-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--sx-muted, #64748b);
+  opacity: 0.35;
+}
+.sx-dot-active {
+  width: 18px;
+  background: var(--sx-accent, #4f46e5);
+  opacity: 1;
+}
+
+.sx-footer {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 14px 14px;
+}
+.sx-button {
+  min-width: var(--sx-min-tap, 36px);
+  min-height: var(--sx-min-tap, 36px);
+  margin: 0;
+  padding: 7px 16px;
+  color: var(--sx-accent-fg, #fff);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  background: var(--sx-accent, #4f46e5);
+  border: 1px solid transparent;
+  border-radius: var(--sx-button-radius, 8px);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: filter 0.15s;
+}
+.sx-button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+.sx-button-secondary {
+  color: var(--sx-secondary-fg, #334155);
+  background: var(--sx-secondary-bg, #eef2f7);
+}
+.sx-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.sx-button:focus-visible,
+.sx-cancel-icon:focus-visible,
+.sx-text:focus-visible {
+  outline: 2px solid var(--sx-accent, #4f46e5);
+  outline-offset: 2px;
+}
+
+.sx-arrow {
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--sx-bg, #fff);
+  border: 0 solid var(--sx-line);
+  transform: rotate(45deg);
+  pointer-events: none;
+  animation: sx-fade 0.22s;
+}
+.sx-arrow[data-sx-side='top'] {
+  top: 0;
+  border-width: 1px 0 0 1px;
+}
+.sx-arrow[data-sx-side='bottom'] {
+  top: 100%;
+  border-width: 0 1px 1px 0;
+}
+.sx-arrow[data-sx-side='left'] {
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+.sx-arrow[data-sx-side='right'] {
+  left: 100%;
+  border-width: 1px 1px 0 0;
+}
+.sx-has-title .sx-arrow[data-sx-side='top'] {
+  background: linear-gradient(var(--sx-header-bg, transparent), var(--sx-header-bg, transparent)), var(--sx-bg, #fff);
+}
+
+.sx-modal-overlay-container {
+  position: fixed;
+  inset: 0;
+  z-index: var(--sx-z, 9000);
+  pointer-events: none;
+}
+.sx-overlay {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  animation: sx-fade 0.25s;
+}
+.sx-dim {
+  fill: var(--sx-overlay-color, #0f172a);
+  opacity: var(--sx-overlay-opacity, 0.55);
+}
+.sx-blocker {
+  pointer-events: all;
+}
+
+.sx-target-click-disabled,
+.sx-target-click-disabled * {
+  pointer-events: none !important;
+}
+
+.sx-safe-probe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding: var(--sx-safe-top, env(safe-area-inset-top, 0px)) var(--sx-safe-right, env(safe-area-inset-right, 0px))
+    var(--sx-safe-bottom, env(safe-area-inset-bottom, 0px)) var(--sx-safe-left, env(safe-area-inset-left, 0px));
+}
+
+/* Touch screens: never smaller than 44 px, whatever the host sets. */
+@media (pointer: coarse), (any-pointer: coarse) {
+  .sx-button {
+    min-width: max(44px, var(--sx-min-tap, 44px));
+    min-height: max(44px, var(--sx-min-tap, 44px));
+  }
+  .sx-cancel-icon {
+    width: max(44px, var(--sx-min-tap, 44px));
+    height: max(44px, var(--sx-min-tap, 44px));
+  }
+}
+
+/* Short screens: less air, and the whole bubble scrolls if it must. */
+@media (max-height: 460px) {
+  .sx-element {
+    line-height: 1.45;
+  }
+  .sx-header {
+    padding-top: 6px;
+  }
+  .sx-text {
+    padding-bottom: 8px;
+  }
+  .sx-progress {
+    padding-bottom: 8px;
+  }
+  .sx-footer {
+    padding-bottom: 10px;
+  }
+}
+
+/* Optional dark colours: add class sx-theme-dark, or sx-theme-auto to follow the system. */
+.sx-theme-dark {
+  --sx-bg: #1e293b;
+  --sx-fg: #e2e8f0;
+  --sx-muted: #94a3b8;
+  --sx-border: rgb(226 232 240 / 0.14);
+  --sx-accent: #a5b4fc;
+  --sx-accent-fg: #1e1b4b;
+  --sx-secondary-bg: #334155;
+  --sx-secondary-fg: #e2e8f0;
+}
+@media (prefers-color-scheme: dark) {
+  .sx-theme-auto {
+    --sx-bg: #1e293b;
+    --sx-fg: #e2e8f0;
+    --sx-muted: #94a3b8;
+    --sx-border: rgb(226 232 240 / 0.14);
+    --sx-accent: #a5b4fc;
+    --sx-accent-fg: #1e1b4b;
+    --sx-secondary-bg: #334155;
+    --sx-secondary-fg: #e2e8f0;
+  }
+}
+
+@keyframes sx-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+@keyframes sx-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-content,
+  .sx-arrow,
+  .sx-overlay {
+    animation: none;
+  }
+  .sx-button {
+    transition: none;
+  }
+}
