@@ -57,10 +57,10 @@ Copy `dist/shepherd-x.iife.js` and `dist/shepherd-x.css` to your site.
 
 ### Install from a git tag
 
-`dist/` is committed, so nothing is built on install. Replace `<owner>` with the repository's owner.
+`dist/` is committed, so nothing is built on install.
 
 ```sh
-pnpm add github:<owner>/shepherd-x#v1.0.0
+pnpm add github:tanmaysaxena/shepherd-x#v1.0.0
 ```
 
 ### From source
